@@ -1,38 +1,103 @@
-# NextGenApp — Next.js Fullstack Boilerplate
+# NextGenApp Gen 3 - Enterprise Next.js Full Stack Boilerplate
 
-Features:
-- Next.js (App Router) + TypeScript + Tailwind
-- Redux Toolkit + Apollo Client
-- GraphQL via /api/graphql (apollo-server-micro)
-- MongoDB (Mongoose) models and seed script
-- JWT auth with refresh tokens (HttpOnly cookies)
-- OpenAPI (public/openapi.json) + swagger static UI
-- Dockerfile + docker-compose + nginx proxy
-- Generator scripts: component/page/resolver
-- Github Actions CI template, ESLint, Prettier, Jest
+The **ultimate** boilerplate for building modern, production-ready web apps with **Next.js**, **GraphQL**, **MongoDB**, and enterprise-grade tooling.
 
-Quickstart:
-1. cp .env.example .env
-2. npm ci
-3. npm run dev
-4. Open http://localhost:3000
+---
 
-Docker quickstart (requires docker-compose):
-1. cd infra
-2. docker-compose up --build
+## 🚀 Features
 
-Generator examples:
-- npm run gen:component -- ComponentName
-- npm run gen:page -- pageName
-- npm run gen:resolver -- ResolverName
+- **Frontend:** Next.js + React + TailwindCSS + Apollo Client
+- **Backend:** API routes with Apollo Server + MongoDB
+- **RBAC Middleware** with sample protected pages & resolvers
+- **Swagger UI** served dynamically from `/api/docs`
+- **E2E Testing:** Playwright integrated with CI
+- **Component Development:** Storybook setup
+- **Auth:** JWT login, registration, forgot/reset password (SendGrid-ready)
+- **Code Generators:** Components, pages, resolvers, test stubs, index exports
+- **Kubernetes:** Helm charts + K8s manifests
+- **CI/CD:** AWS EKS deploy pipeline via GitHub Actions
+- **Logging:** Advanced Winston-based logger
 
+---
 
-## Additional features added
-- Playwright E2E tests: `npm run e2e`
-- Storybook for components: `npm run storybook`
-- Dynamic Swagger UI served at `/api/docs` (reads public/openapi.json)
-- RBAC middleware and protected sample page at `/protected`
-- Forgot / Reset password API stubs (integrate SendGrid by adding your API key)
-- Generator scripts now update exports and attempt to wire resolvers/typeDefs
-- Helm chart in `infra/helm` and k8s manifests in `infra/k8s`
-- GitHub Actions workflow to build/push to ECR and deploy to EKS via Helm (configure secrets)
+## 📂 Folder Structure
+
+<codeblock>
+NextGenApp/
+  src/
+    components/
+    pages/
+    server/
+      middleware/
+      resolvers/
+    scripts/
+  infra/
+    helm/
+    k8s/
+  tests/
+    e2e/
+  .github/workflows/
+</codeblock>
+
+---
+
+## 🛠️ Setup
+
+**1. Install dependencies**
+
+<codeblock>
+npm install
+</codeblock>
+
+**2. Setup environment variables**
+
+Create a `.env` file with:
+
+<codeblock>
+MONGODB_URI=mongodb+srv://...
+JWT_SECRET=changeme
+SENDGRID_API_KEY=yourkey
+</codeblock>
+
+**3. Run development**
+
+<codeblock>
+npm run dev
+</codeblock>
+
+**4. View Swagger Docs**
+
+Visit: `http://localhost:3000/api/docs`
+
+---
+
+## 🧪 Run Tests
+
+<codeblock>
+npm run test
+npm run e2e
+</codeblock>
+
+---
+
+## ☁️ Deploy to AWS EKS
+
+The repository includes:
+
+- Helm chart (`infra/helm`)
+- GitHub Actions workflow (`.github/workflows/aws-deploy.yml`)
+
+Ensure GitHub secrets are set:
+
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `ECR_REPO`
+- `EKS_CLUSTER`
+
+Then push to `main` to trigger CI/CD.
+
+---
+
+## 📜 License
+
+MIT
